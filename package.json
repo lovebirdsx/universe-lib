@@ -1,0 +1,99 @@
+{
+  "name": "universe-lib",
+  "version": "0.1.0",
+  "description": "Shared infrastructure library: event system, lifecycle, IPC, DI, URI utilities. Extracted from VS Code architecture.",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.cjs"
+    },
+    "./common": {
+      "types": "./dist/common.d.ts",
+      "import": "./dist/common.mjs",
+      "require": "./dist/common.cjs",
+      "default": "./dist/common.cjs"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.mjs",
+      "require": "./dist/node.cjs",
+      "default": "./dist/node.cjs"
+    },
+    "./platform": {
+      "types": "./dist/platform.d.ts",
+      "import": "./dist/platform.mjs",
+      "require": "./dist/platform.cjs",
+      "default": "./dist/platform.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "common": [
+        "./dist/common.d.ts"
+      ],
+      "node": [
+        "./dist/node.d.ts"
+      ],
+      "platform": [
+        "./dist/platform.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "vitest --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.8.0",
+    "@types/node": "^20.19.39",
+    "eslint": "9.x",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "prettier": "^3.3.3",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.1.0"
+  },
+  "author": "lovebird <lovebirdsx@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lovebirdsx/universe-lib.git",
+    "directory": "packages/universe-lib"
+  },
+  "homepage": "https://github.com/lovebirdsx/universe-lib/tree/main/packages/universe-lib",
+  "bugs": {
+    "url": "https://github.com/lovebirdsx/universe-lib/issues"
+  },
+  "keywords": [
+    "event",
+    "lifecycle",
+    "ipc",
+    "dependency-injection",
+    "vscode"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
